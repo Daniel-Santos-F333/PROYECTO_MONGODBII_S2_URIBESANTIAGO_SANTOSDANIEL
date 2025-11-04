@@ -139,3 +139,34 @@ db.inscripciones.aggregate([
   }},
   { $sort: { exceso: -1 } }
 ]);
+
+// Ingresos Mensuales por Curso
+
+db.inscripciones.aggregate("ingresosMensualesPorCurso",[
+  { $lookup: 
+    { from: "cursos", 
+      localField: "cursoId", 
+      foreignField: "_id", 
+      as: "curso" 
+    } 
+  },
+  { $unwind: "$curso"},
+  { $lookup: { 
+    from: "sedes", 
+    localField: "curso.sedeId", 
+    foreignField: "_id", 
+    as: "sede" 
+  } 
+},
+  { $unwind: "$sede" },
+  { $group: 
+    { _id: "$sede._id",
+      ciudad: { $first: "$sede.ciudad" },
+      ingresoTotal: { $sum: "$costo" }, 
+      inscripciones: { $count: {}
+     } 
+    } 
+  },
+  { $sort: 
+    { ingresoTotal: -1 } }
+]);
