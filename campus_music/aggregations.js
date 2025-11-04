@@ -142,7 +142,7 @@ db.inscripciones.aggregate([
 
 // Ingresos Mensuales por Curso
 
-db.inscripciones.aggregate("ingresosMensualesPorCurso",[
+db.inscripciones.aggregate([
   { $lookup: 
     { from: "cursos", 
       localField: "cursoId", 
